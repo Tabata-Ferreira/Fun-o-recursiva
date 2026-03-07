@@ -1,0 +1,88 @@
+def primo (n, divisor=2):
+    if n <= 1:
+       return False
+    if divisor ==n:
+       return True
+    if n  % divisor == 0:
+        return False
+    return primo(n, divisor +1)   
+
+    # Teste
+    n = int(input("Digite um número: "))   
+
+    if primo (n):
+        print("O número é primo")
+    else:
+        print("O número não é primo")
+5. Implemente uma função recursiva que recebe um número inteiro decimal e retorna sua representação binária como uma string. Para realizar essa conversão, utilize o método de divisão sucessiva, onde você divide o número decimal por 2 e coleta os restos até que o quociente seja zero. A ordem dos restos coletados, de baixo para cima, forma o número binário correspondente.
+
+Exemplo de Conversão:
+
+Para converter o número decimal 13 para binário:
+
+13 ÷ 2 = 6, resto 1
+
+6 ÷ 2 = 3, resto 0
+
+3 ÷ 2 = 1, resto 1
+
+1 ÷ 2 = 0, resto 1
+
+Lendo os restos de baixo para cima, obtemos o número binário 1101.
+def decimal_para_binario(n):
+
+    # Caso base
+    if n < 2:
+        return str(n)
+
+    # Chamada recursiva
+    return decimal_para_binario(n // 2) +
+str(n % 2)
+
+#Exemplo de execução
+numero = 13
+resultado=decimal_para_binario(numero)
+
+print("O número binário é:", resultado)
+
+Extra: Implemente uma função recursiva em Python que realiza a travessia em pré-ordem de uma árvore binária representada por listas aninhadas. Na travessia em pré-ordem (ou pré-fixada), o nó raiz é visitado primeiro, seguido pela subárvore esquerda e, por fim, pela subárvore direita. A questão fixa as constantes RAIZ_IDX, ESQ_IDX, DIR_IDX representando os índices da lista onde se encontra o valor raíz, o nó a esquerda e o nó a direita.
+
+# Representação visual da árvore
+
+       4
+
+      / \
+
+     2   5
+
+    / \
+
+   1   3
+
+RAIZ_IDX, ESQ_IDX, DIR_IDX= 0, 1, 2
+
+def pre_ordem(arvore):
+
+    if arvore is None:
+            return[]
+    raiz = [arvore[RAIZ_IDX]]    
+
+    esquerda = pre_ordem(arvore[ESQ_IDX])    
+
+    return raiz + esquerda + direita
+
+arvore = [
+    4,
+    [
+         2,
+         [1, None, None],
+         [3, None, None]
+    ],
+    [   
+          5,
+          None,
+          None
+    ]
+]
+resultado = pre_ordem(arvore)
+print (resultado)             
